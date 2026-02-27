@@ -1,0 +1,73 @@
+﻿<Window x:Class="FlowChartBuilder.FlowChartBuildInterface"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d" Width="600" Height="500" SizeToContent="WidthAndHeight">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="28*"></RowDefinition>
+                <RowDefinition Height="63*"></RowDefinition>
+                <RowDefinition Height="24*" />
+            </Grid.RowDefinitions>
+            <Label Grid.Row="0">Chart elements:</Label>
+            <TabControl Grid.Row="1" Grid.RowSpan="2">
+                <TabItem Header="Branching and flow control">
+                    <StackPanel Orientation="Horizontal" Margin="3,3,3,3">
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddTerminatorElement" Click="btnAddTerminatorElement_Click">Terminator</Button>
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddDecisionElement" Click="btnAddTerminatorElement_Click">Decision</Button>
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddConnectorElement">Connector</Button>
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddOffPageConnectorElement">Off-page connector</Button>
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddMergeElement">Merge</Button>
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddExtractElement">Extract</Button>
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddOrElement">Or</Button>
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddSummingElement">Summing</Button>
+                    </StackPanel>
+                </TabItem>
+                <TabItem Header="Processes and operations">
+                    <StackPanel Orientation="Horizontal" Margin="3,3,3,3">
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddProcessElement">Process</Button>
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddPredefinedProcessElement" Click="btnAddPredefinedProcessElement_Click">Predefined Process</Button>
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddAlternateProcessElement">Alternate Process</Button>
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddDelayElement">Delay</Button>
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddPreparationElement">Preparation</Button>
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddManualOperationElement">Manual Operation</Button>
+                    </StackPanel>
+                </TabItem>
+                <TabItem Header="File and information storage">
+                    <StackPanel Orientation="Horizontal" Margin="3,3,3,3">
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddStoredDataElement">Stored data</Button>
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddDatabaseElement">Database</Button>
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddDirectAccessStorageElement">Harddisk</Button>
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddInternalStorageElement">Internal storage</Button>
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddSequantialAccessStorageElement">Sequential Access Storage</Button>
+                    </StackPanel>
+                </TabItem>
+                <TabItem Header="Data processing">
+                    <StackPanel Orientation="Horizontal" Margin="3,3,3,3">
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddCollateElement">Collate</Button>
+                        <Button Width="75" Height="25" Margin="0,0,3,0" Name="btnAddSortElement">Sort</Button>
+                    </StackPanel>
+                </TabItem>
+            </TabControl>
+        </Grid>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="150"></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <ListBox Grid.Column="0" Margin="3,3,3,3" Name="lsbElements"></ListBox>
+            <TabControl Grid.Column="1">
+                <TabItem Header="Tab 1">
+                </TabItem>
+                <TabItem Header="Tab 2">
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </Grid>
+</Window>

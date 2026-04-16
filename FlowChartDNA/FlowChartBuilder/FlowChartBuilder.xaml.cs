@@ -23,6 +23,15 @@ namespace FlowChartBuilder
     public partial class FlowChartBuildInterface : Window
     {
         private Excel.Application excel { get; set; }
+    public partial class FlowChartBuildInterface : Window
+    {
+        // Shape positioning constants
+        private const int DefaultShapeX = 100;
+        private const int DefaultShapeY = 100;
+        private const int DefaultShapeWidth = 50;
+        private const int DefaultShapeHeight = 50;
+
+        private Excel.Application excel { get; set; }
 
         private Excel.Worksheet targetWorksheet { get; set; }
 
@@ -33,6 +42,14 @@ namespace FlowChartBuilder
             InitializeComponent();
 
             this.excel = ExcelHandle;
+                    public FlowChartBuildInterface(Excel.Application ExcelHandle)
+                    {
+                        if (ExcelHandle == null)
+                            throw new ArgumentNullException(nameof(ExcelHandle), "Excel application instance cannot be null");
+
+                        InitializeComponent();
+
+                        this.excel = ExcelHandle;
             this.targetWorksheet = this.excel.ActiveSheet;
             this.flowChart = new FlowChart(this.targetWorksheet);
 
@@ -41,18 +58,18 @@ namespace FlowChartBuilder
 
         private void excel_SheetBeforeRightClick(object Sh, Excel.Range Target, ref bool Cancel)
         {
+            // TODO: Implement context menu functionality for right-click operations
             Cancel = true;
-            MessageBox.Show("Hello");
         }
 
         private void btnAddStatementElement_Click(object sender, RoutedEventArgs e)
         {
-            CreateChartElement(this.targetWorksheet.Shapes.AddShape(MsoAutoShapeType.msoShapeFlowchartProcess, 100, 100, 50, 50));
+            CreateChartElement(this.targetWorksheet.Shapes.AddShape(MsoAutoShapeType.msoShapeFlowchartProcess, DefaultShapeX, DefaultShapeY, DefaultShapeWidth, DefaultShapeHeight));
         }
 
         private void btnAddPredefinedProcessElement_Click(object sender, RoutedEventArgs e)
         {
-            CreateChartElement(this.targetWorksheet.Shapes.AddShape(MsoAutoShapeType.msoShapeFlowchartPredefinedProcess, 100, 100, 50, 50));
+            CreateChartElement(this.targetWorksheet.Shapes.AddShape(MsoAutoShapeType.msoShapeFlowchartPredefinedProcess, DefaultShapeX, DefaultShapeY, DefaultShapeWidth, DefaultShapeHeight));
         }
 
         private void CreateChartElement(Excel.Shape NewShape)
@@ -72,7 +89,7 @@ namespace FlowChartBuilder
             if (sender == this.btnAddDecisionElement)
                 shapeType = MsoAutoShapeType.msoShapeFlowchartDecision;
 
-            CreateChartElement(this.targetWorksheet.Shapes.AddShape(shapeType, 100, 100, 50, 50));
+            CreateChartElement(this.targetWorksheet.Shapes.AddShape(shapeType, DefaultShapeX, DefaultShapeY, DefaultShapeWidth, DefaultShapeHeight));
         }
 
         /// <summary>

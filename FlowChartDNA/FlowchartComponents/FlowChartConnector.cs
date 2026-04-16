@@ -27,7 +27,7 @@ namespace FlowChartDNA
         /// </summary>
         public int Count
         {
-            get { return connectors.Count(); }
+            get { return connectors.Count; }
         }
 
         /// <summary>
@@ -45,11 +45,21 @@ namespace FlowChartDNA
         }
 
         /// <summary>
-        /// Instatiates a new FlowChartConnector from the ExcelConnectorList specified
+        /// Instantiates a new FlowChartConnector from the ExcelConnectorList specified
         /// </summary>
         /// <param name="NewConnectorList">The ExcelConnectorList from which to instantiate the connector</param>
         public FlowChartConnector(ExcelConnectorList<ExcelConnector> NewConnectorList, ref FlowChartElement StartElement, ref FlowChartElement EndElement)
         {
+            NewConnectorList.CopyTo(connectors);
+        public FlowChartConnector(ExcelConnectorList<ExcelConnector> NewConnectorList, ref FlowChartElement StartElement, ref FlowChartElement EndElement)
+        {
+            if (NewConnectorList == null)
+                throw new ArgumentNullException(nameof(NewConnectorList), "Connector list cannot be null");
+            if (StartElement == null)
+                throw new ArgumentNullException(nameof(StartElement), "Start element cannot be null");
+            if (EndElement == null)
+                throw new ArgumentNullException(nameof(EndElement), "End element cannot be null");
+
             NewConnectorList.CopyTo(connectors);
 
             StartFlowChartElement = StartElement;

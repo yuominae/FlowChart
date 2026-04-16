@@ -42,7 +42,7 @@ namespace FlowChartDNA
         /// </summary>
         public int Count
         {
-            get { return Elements.Count(); }
+            get { return Elements.Count; }
         }
 
         /// <summary>
@@ -73,10 +73,10 @@ namespace FlowChartDNA
         /// </summary>
         /// <param name="Element">The shape from the FlowChartElement to find</param>
         /// <returns>The FlowChartElement if it exists or null</returns>
+        [Obsolete("This method is incomplete")]
         public FlowChartElement GetChartElement(Excel.Shape Element)
         {
-            //return GetChartElement(Shared.ShapeParentGroup(Element).Name);
-            return null;
+            throw new NotImplementedException("This method is incomplete and should not be used");
         }
 
         /// <summary>
@@ -109,6 +109,12 @@ namespace FlowChartDNA
         public bool AddElement(Excel.Shape NewShape)
         {
             int count;
+        public bool AddElement(Excel.Shape NewShape)
+        {
+            if (NewShape == null)
+                throw new ArgumentNullException(nameof(NewShape), "Shape cannot be null");
+
+            int count;
 
             //Count the number of elements of this type which have already been registered and name the shape accordingly
             count = this.Elements.Count(e => e.Type == NewShape.AutoShapeType);
@@ -130,7 +136,7 @@ namespace FlowChartDNA
         /// Parse the sheet specified and attempts to build the flowchart
         /// </summary>
         /// <param name="SheetToParse">The sheet to parse</param>
-        /// <returns>true if a flowchart could be initiated from the shapes found in the sheet, otehrwise false</returns>
+        /// <returns>true if a flowchart could be initiated from the shapes found in the sheet, otherwise false</returns>
         public void Build()
         {
             ExcelConnectorList<ExcelConnector> connectors = new ExcelConnectorList<ExcelConnector>();
@@ -179,7 +185,7 @@ namespace FlowChartDNA
         }
 
         /// <summary>
-        /// Initialises a new FlowChartConnector from the specified ExcelConnectorListt
+        /// Initialises a new FlowChartConnector from the specified ExcelConnectorList
         /// </summary>
         /// <param name="ConnectorList">The connector list from which to make a new FlowChartConnector</param>
         private void MakeChartConnector(ExcelConnectorList<ExcelConnector> ConnectorList)

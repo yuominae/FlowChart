@@ -18,9 +18,9 @@ namespace FlowChartDNA
 
         /// <summary>
         /// The name of the Excel connector
+        /// <summary>
+        /// Basic ExcelConnector object, contains a connector and stores the connection count
         /// </summary>
-        public string Name
-        {
             get { return Connector.Name; }
         }
 
@@ -82,7 +82,7 @@ namespace FlowChartDNA
         }
 
         /// <summary>
-        /// Increments the number of connections by teh amount specified
+        /// Increments the number of connections by the amount specified
         /// </summary>
         /// <param name="Increment">The amount to increment the connections by (+ve or -ve)</param>
         /// <param name="End">The end of the connector for which to increment the connection count</param>
@@ -108,35 +108,11 @@ namespace FlowChartDNA
         /// </summary>
         /// <param name="End">The end of the connector at which to switch the arrows on or off</param>
         /// <param name="OnOff"></param>
+        /// <param name="OnOff">Whether to show or hide the arrowheads</param>
+        [Obsolete("This method is not currently implemented")]
         public void ShowArrows(ConnectorEnd End, bool OnOff)
         {
-            switch (End)
-            {
-                case ConnectorEnd.Begin:
-                    //if (OnOff)
-                    //    Connector.Line.BeginArrowheadStyle = MsoArrowheadStyle.msoArrowheadTriangle;
-                    //else
-                    //    Connector.Line.BeginArrowheadStyle = MsoArrowheadStyle.msoArrowheadNone;
-                    break;
-                case ConnectorEnd.End:
-                    //if (OnOff)
-                    //    Connector.Line.EndArrowheadStyle = MsoArrowheadStyle.msoArrowheadTriangle;
-                    //else
-                    //    Connector.Line.EndArrowheadStyle = MsoArrowheadStyle.msoArrowheadNone;
-                    break;
-                case ConnectorEnd.Both:
-                    //if (OnOff)
-                    //{
-                    //    Connector.Line.BeginArrowheadStyle = MsoArrowheadStyle.msoArrowheadTriangle;
-                    //    Connector.Line.EndArrowheadStyle = MsoArrowheadStyle.msoArrowheadTriangle;
-                    //}
-                    //else
-                    //{
-                    //    Connector.Line.BeginArrowheadStyle = MsoArrowheadStyle.msoArrowheadNone;
-                    //    Connector.Line.EndArrowheadStyle = MsoArrowheadStyle.msoArrowheadNone;
-                    //}
-                    break;
-            }
+            // TODO: Implement arrowhead styling once Office interop support is confirmed
         }
     }
 }

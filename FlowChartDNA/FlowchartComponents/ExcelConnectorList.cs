@@ -64,15 +64,24 @@ namespace FlowChartDNA
         public ExcelConnectorList<T> GatherConnectorChain(ExcelConnector Connector)
         {
             ExcelConnectorList<T> connectorGroup = new ExcelConnectorList<T>();
+            ExcelConnector? nextConnector;
 
             connectorGroup.Add((T)Connector);
             //Gather preceding connectors
-            while ((Connector = (T)GetNextConnector(Connector, FlowDirection.Upstream)) != null)
+            while ((nextConnector = GetNextConnector(Connector, FlowDirection.Upstream)) != null)
+            {
+                Connector = nextConnector;
                 connectorGroup.Insert(0, (T)Connector);
+            }
+
             //Gather following connectors
             Connector = connectorGroup.Last<T>();
-            while ((Connector = (T)GetNextConnector(Connector, FlowDirection.DownStream)) != null)
+            while ((nextConnector = GetNextConnector(Connector, FlowDirection.DownStream)) != null)
+            {
+                Connector = nextConnector;
                 connectorGroup.Add((T)Connector);
+            }
+
             return connectorGroup;
         }
 
@@ -82,7 +91,7 @@ namespace FlowChartDNA
         /// <param name="currentConnector">The connector for which to get the next connector</param>
         /// <param name="Direction">The direction in which to look for the next connector</param>
         /// <returns>The next connector as ExcelConnector</returns>
-        public ExcelConnector GetNextConnector(ExcelConnector currentConnector, FlowDirection Direction)
+        public ExcelConnector? GetNextConnector(ExcelConnector currentConnector, FlowDirection Direction)
         {
             foreach (T thisConnector in this)
                 switch (Direction)

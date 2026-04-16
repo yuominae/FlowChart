@@ -8,8 +8,8 @@ namespace FlowChartDNA
 {
     public class FlowChartConnector
     {
-        public FlowChartElement StartFlowChartElement = null;
-        public FlowChartElement EndFlowChartElement = null;
+        public FlowChartElement StartFlowChartElement = null!;
+        public FlowChartElement EndFlowChartElement = null!;
 
         public Color LineColorActive = Color.Black;
         public Color LineColorInactive = Color.LightGray;
@@ -50,9 +50,6 @@ namespace FlowChartDNA
         /// <param name="NewConnectorList">The ExcelConnectorList from which to instantiate the connector</param>
         public FlowChartConnector(ExcelConnectorList<ExcelConnector> NewConnectorList, ref FlowChartElement StartElement, ref FlowChartElement EndElement)
         {
-            NewConnectorList.CopyTo(connectors);
-        public FlowChartConnector(ExcelConnectorList<ExcelConnector> NewConnectorList, ref FlowChartElement StartElement, ref FlowChartElement EndElement)
-        {
             if (NewConnectorList == null)
                 throw new ArgumentNullException(nameof(NewConnectorList), "Connector list cannot be null");
             if (StartElement == null)
@@ -89,7 +86,7 @@ namespace FlowChartDNA
         /// Gets the first ExcelConnector of the current FlowChartConnector
         /// </summary>
         /// <returns></returns>
-        public ExcelConnector FirstConnector()
+        public ExcelConnector? FirstConnector()
         {
             foreach (ExcelConnector thisConnector in connectors)
                 if (thisConnector.StartShape.Name == StartFlowChartElement.Name)
@@ -101,7 +98,7 @@ namespace FlowChartDNA
         /// Gets the last ExcelConnector of the current FlowChartConnector
         /// </summary>
         /// <returns></returns>
-        public ExcelConnector LastConnector()
+        public ExcelConnector? LastConnector()
         {
             foreach (ExcelConnector thisConnector in connectors)
                 if (thisConnector.EndShape.Name == EndFlowChartElement.Name)
@@ -115,7 +112,7 @@ namespace FlowChartDNA
         /// <param name="thisConnector">The ExcelConnector for which the get the next ExcelConnector</param>
         /// <param name="Direction">The direction in which to get the next ExcelConnector</param>
         /// <returns>The next ExcelConnector</returns>
-        public ExcelConnector GetNextConnector(ExcelConnector thisConnector, FlowDirection Direction)
+        public ExcelConnector? GetNextConnector(ExcelConnector thisConnector, FlowDirection Direction)
         {
             return connectors.GetNextConnector(thisConnector, Direction);
         }

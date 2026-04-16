@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -22,9 +22,6 @@ namespace FlowChartBuilder
     /// </summary>
     public partial class FlowChartBuildInterface : Window
     {
-        private Excel.Application excel { get; set; }
-    public partial class FlowChartBuildInterface : Window
-    {
         // Shape positioning constants
         private const int DefaultShapeX = 100;
         private const int DefaultShapeY = 100;
@@ -39,17 +36,12 @@ namespace FlowChartBuilder
 
         public FlowChartBuildInterface(Excel.Application ExcelHandle)
         {
+            if (ExcelHandle == null)
+                throw new ArgumentNullException(nameof(ExcelHandle), "Excel application instance cannot be null");
+
             InitializeComponent();
 
             this.excel = ExcelHandle;
-                    public FlowChartBuildInterface(Excel.Application ExcelHandle)
-                    {
-                        if (ExcelHandle == null)
-                            throw new ArgumentNullException(nameof(ExcelHandle), "Excel application instance cannot be null");
-
-                        InitializeComponent();
-
-                        this.excel = ExcelHandle;
             this.targetWorksheet = this.excel.ActiveSheet;
             this.flowChart = new FlowChart(this.targetWorksheet);
 
@@ -80,7 +72,6 @@ namespace FlowChartBuilder
 
         private void btnAddTerminatorElement_Click(object sender, RoutedEventArgs e)
         {
-            Button button = (Button)sender;
             MsoAutoShapeType shapeType = MsoAutoShapeType.msoShapeRectangle;
 
             if (sender == this.btnAddTerminatorElement)

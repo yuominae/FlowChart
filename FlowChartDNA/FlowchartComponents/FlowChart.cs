@@ -9,11 +9,11 @@ namespace FlowChartDNA
 {
     public class FlowChart
     {
-        public string MacroCode;
+        public string? MacroCode;
         public Excel.Worksheet WorkSheet;
         public List<FlowChartElement> Elements;
 
-        private string status;
+        private string status = string.Empty;
 
         public string Status
         {
@@ -29,7 +29,7 @@ namespace FlowChartDNA
         }
 
         public delegate void StatusNotificationChangeDelegate(object sender, string Status);
-        public event StatusNotificationChangeDelegate StatusChange;
+        public event StatusNotificationChangeDelegate? StatusChange;
 
         protected void OnStatusChange(object sender, string Status)
         {
@@ -60,7 +60,7 @@ namespace FlowChartDNA
         /// </summary>
         /// <param name="ElementName">The name of the FlowChartElement to find</param>
         /// <returns>The FlowChartElement if it exists or null</returns>
-        public FlowChartElement GetChartElement(string ElementName)
+        public FlowChartElement? GetChartElement(string ElementName)
         {
             foreach (FlowChartElement thisElement in Elements)
                 if (thisElement.Name == ElementName)
@@ -74,7 +74,7 @@ namespace FlowChartDNA
         /// <param name="Element">The shape from the FlowChartElement to find</param>
         /// <returns>The FlowChartElement if it exists or null</returns>
         [Obsolete("This method is incomplete")]
-        public FlowChartElement GetChartElement(Excel.Shape Element)
+        public FlowChartElement? GetChartElement(Excel.Shape Element)
         {
             throw new NotImplementedException("This method is incomplete and should not be used");
         }
@@ -85,9 +85,9 @@ namespace FlowChartDNA
         /// <param name="Element">The shape from the FlowChartElement to find</param>
         /// <param name="Instantiate">Whether or not to instantiate a new FlowChartElement if the FlowChartElement does not exist yet</param>
         /// <returns>The new or existing FlowChartElement</returns>
-        private FlowChartElement GetChartElement(Excel.Shape Element, bool Instantiate)
+        private FlowChartElement? GetChartElement(Excel.Shape Element, bool Instantiate)
         {
-            FlowChartElement chartElement = GetChartElement(FlowChartHelpers.FindParentShape(Element).Name);
+            FlowChartElement? chartElement = GetChartElement(FlowChartHelpers.FindParentShape(Element).Name);
 
             if (chartElement != null)
                 return chartElement;
@@ -106,9 +106,6 @@ namespace FlowChartDNA
         /// </summary>
         /// <param name="NewShape">The shape from which to instantiate a new element and which to add to the flow chart</param>
         /// <returns>True if the a new element was successfully instantiated, else false.</returns>
-        public bool AddElement(Excel.Shape NewShape)
-        {
-            int count;
         public bool AddElement(Excel.Shape NewShape)
         {
             if (NewShape == null)
@@ -190,8 +187,8 @@ namespace FlowChartDNA
         /// <param name="ConnectorList">The connector list from which to make a new FlowChartConnector</param>
         private void MakeChartConnector(ExcelConnectorList<ExcelConnector> ConnectorList)
         {
-            FlowChartElement startElement = GetChartElement(ConnectorList[0].StartShape, true);
-            FlowChartElement endElement = GetChartElement(ConnectorList.Last<ExcelConnector>().EndShape, true);
+            FlowChartElement startElement = GetChartElement(ConnectorList[0].StartShape, true)!;
+            FlowChartElement endElement = GetChartElement(ConnectorList.Last<ExcelConnector>().EndShape, true)!;
             FlowChartConnector newConnector = new FlowChartConnector(ConnectorList, ref startElement, ref endElement);
         }
     }

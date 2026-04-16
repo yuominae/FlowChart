@@ -7,7 +7,7 @@ using Excel = Microsoft.Office.Interop.Excel;
 namespace FlowChartDNA
 {
     /// <summary>
-    /// Basic ExcelConnector object, conatins a connector and stores the connection count
+    /// Basic ExcelConnector object, contains a connector and stores the connection count
     /// </summary>
     public class ExcelConnector
     {
@@ -18,9 +18,9 @@ namespace FlowChartDNA
 
         /// <summary>
         /// The name of the Excel connector
-        /// <summary>
-        /// Basic ExcelConnector object, contains a connector and stores the connection count
         /// </summary>
+        public string Name
+        {
             get { return Connector.Name; }
         }
 
@@ -107,7 +107,6 @@ namespace FlowChartDNA
         /// Switch arrows on or off at the specified end of the connector
         /// </summary>
         /// <param name="End">The end of the connector at which to switch the arrows on or off</param>
-        /// <param name="OnOff"></param>
         /// <param name="OnOff">Whether to show or hide the arrowheads</param>
         [Obsolete("This method is not currently implemented")]
         public void ShowArrows(ConnectorEnd End, bool OnOff)

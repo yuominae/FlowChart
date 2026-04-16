@@ -68,15 +68,11 @@ namespace FlowChartDNA
         /// <param name="NewShape">The new shape from which to instantiate the element</param>
         public FlowChartElement(Excel.Shape NewShape)
         {
+            if (NewShape == null)
+                throw new ArgumentNullException(nameof(NewShape), "Shape cannot be null");
+
             //Set as backing shape and rename
             this.shape = NewShape;
-                    public FlowChartElement(Excel.Shape NewShape)
-                    {
-                        if (NewShape == null)
-                            throw new ArgumentNullException(nameof(NewShape), "Shape cannot be null");
-
-                        //Set as backing shape and rename
-                        this.shape = NewShape;
             this.shape.Name = shape.Name.Replace(" ", "_");
 
             //Initialise lists
